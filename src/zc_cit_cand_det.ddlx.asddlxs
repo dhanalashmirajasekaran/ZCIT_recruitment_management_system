@@ -1,0 +1,71 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Candidate',
+                typeNamePlural: 'Candidates',
+                title: { type: #STANDARD, value: 'FirstName' } }
+}
+annotate entity ZC_CIT_CAND_DET with
+{
+  @UI.facet: [
+    { id: 'PersonalData', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE,
+      label: 'Personal Information', position: 10 },
+    { id: 'Academic', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      label: 'Education Details', position: 20, targetQualifier: 'AcademicData' },
+    { id: 'Attachments', purpose: #STANDARD, type: #FIELDGROUP_REFERENCE,
+      label: 'Documents & Files', position: 30, targetQualifier: 'Files' }
+  ]
+
+  @UI: { lineItem:       [ { position: 10, label: 'First Name' } ],
+         identification: [ { position: 10, label: 'First Name' } ] }
+  FirstName;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Last Name' } ],
+         identification: [ { position: 20, label: 'Last Name' } ] }
+  LastName;
+
+  @UI: { lineItem:       [ { position: 30, label: 'College Name' } ],
+         identification: [ { position: 30, label: 'College Name' } ],
+         fieldGroup:     [ { qualifier: 'AcademicData', position: 10, label: 'College Name' } ] }
+  CollegeName;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Degree Course' } ],
+         identification: [ { position: 40, label: 'Degree Course' } ],
+         fieldGroup:     [ { qualifier: 'AcademicData', position: 20, label: 'Degree Course' } ] }
+  DegreeCourse;
+
+  @UI: { lineItem:   [ { position: 50, label: 'CGPA' } ],
+         fieldGroup: [ { qualifier: 'AcademicData', position: 30, label: 'CGPA / Percentage' } ] }
+  Cgpa;
+
+  @UI: { lineItem:   [ { position: 60, label: 'Experience (Years)' } ],
+         fieldGroup: [ { qualifier: 'AcademicData', position: 40, label: 'Experience (Years)' } ] }
+  ExperienceYears;
+
+  @UI: { lineItem: [
+         { position: 70, label: 'Status' },
+         { type: #FOR_ACTION, dataAction: 'markSelected', label: 'Mark Selected' },
+         { type: #FOR_ACTION, dataAction: 'markRejected', label: 'Mark Rejected' },
+         { type: #FOR_ACTION, dataAction: 'markWaiting',  label: 'Mark Waiting'  }
+       ],
+       identification: [
+         { position: 50, label: 'Candidate Status' },
+         { type: #FOR_ACTION, dataAction: 'markSelected', label: 'Mark Selected' },
+         { type: #FOR_ACTION, dataAction: 'markRejected', label: 'Mark Rejected' },
+         { type: #FOR_ACTION, dataAction: 'markWaiting',  label: 'Mark Waiting'  }
+       ] }
+CandidateStatus;
+
+  @UI.fieldGroup: [ { qualifier: 'Files', position: 10, label: 'Resume (PDF)' } ]
+  ResumeContent;
+
+  @UI.fieldGroup: [ { qualifier: 'Files', position: 20, label: 'Mark Sheet (PDF)' } ]
+  MarkSheetContent;
+
+  @UI.fieldGroup: [ { qualifier: 'Files', position: 30, label: 'Photo (JPG/PNG)' } ]
+  PhotoContent;
+
+  @UI.fieldGroup: [ { qualifier: 'Files', position: 40, label: 'Signature (JPG/PNG)' } ]
+  SignatureContent;
+  
+  
+}

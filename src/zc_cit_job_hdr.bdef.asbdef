@@ -1,0 +1,33 @@
+projection;
+strict ( 1 );
+use draft;
+
+define behavior for ZC_CIT_JOB_HDR alias JobHeader
+{
+  use create;
+  use update;
+  use delete;
+
+  use action openJob;
+  use action closeJob;
+
+  use action Edit;
+  use action Activate;
+  use action Discard;
+  use action Resume;
+  use action Prepare;
+
+  use association _Candidate { create; with draft; }
+}
+
+define behavior for ZC_CIT_CAND_DET alias Candidate
+{
+  use update;
+  use delete;
+
+  use action markSelected;
+  use action markRejected;
+  use action markWaiting;
+
+  use association _Job { with draft; }
+}

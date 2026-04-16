@@ -1,0 +1,8 @@
+@EndUserText.label: 'Service Definition for Recruitment'
+define service ZUI_CIT_RECRUITMENT {
+  expose ZC_CIT_JOB_HDR     as JobHeader;
+  expose ZC_CIT_CAND_DET    as Candidate;
+  expose ZCE_DEGREE_VH      as DegreeVH;
+  expose ZCE_JOB_VH         as JobVH;
+  expose ZCE_CAND_STATUS_VH as CandidateStatusVH;
+}

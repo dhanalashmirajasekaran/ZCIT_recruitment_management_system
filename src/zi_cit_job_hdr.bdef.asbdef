@@ -1,0 +1,92 @@
+unmanaged implementation in class zbp_i_cit_job_hdr unique;
+strict ( 1 );
+with draft;
+
+define behavior for ZI_CIT_JOB_HDR alias JobHeader
+draft table zcit_job_hdr_d
+lock master
+total etag LastChangedAt
+authorization master ( global )
+late numbering
+{
+  create ( authorization : global );
+  update;
+  delete;
+
+  draft action Edit;
+  draft action Activate optimized;
+  draft action Discard;
+  draft action Resume;
+  draft determine action Prepare;
+
+  field ( readonly ) JobUuid, JobId, LocalCreatedBy, LocalCreatedAt,
+                    LocalLastChangedBy, LocalLastChangedAt, LastChangedAt;
+  field ( mandatory ) JobTitle, Department;
+
+  action ( features : instance ) openJob  result [1] $self;
+  action ( features : instance ) closeJob result [1] $self;
+
+  association _Candidate { create; with draft; }
+
+  mapping for zcit_job_hdr
+  {
+    JobUuid            = job_uuid;
+    JobId              = job_id;
+    JobTitle           = job_title;
+    Department         = department;
+    Location           = location;
+    JobStatus          = job_status;
+    LocalCreatedBy     = local_created_by;
+    LocalCreatedAt     = local_created_at;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+    LastChangedAt      = last_changed_at;
+  }
+}
+
+define behavior for ZI_CIT_CAND_DET alias Candidate
+draft table zcit_cand_det_d
+lock dependent by _Job
+authorization dependent by _Job
+late numbering
+{
+  update;
+  delete;
+
+  field ( readonly ) CandidateUuid, ParentJobUuid,
+                    LocalLastChangedBy, LocalLastChangedAt;
+  field ( mandatory ) FirstName, LastName, CollegeName;
+
+  action ( features : instance ) markSelected result [1] $self;
+  action ( features : instance ) markRejected result [1] $self;
+  action ( features : instance ) markWaiting  result [1] $self;
+
+  association _Job { with draft; }
+
+  mapping for zcit_cand_det
+  {
+    CandidateUuid      = candidate_uuid;
+    ParentJobUuid      = parent_job_uuid;
+    CandidateStatus    = candidate_status;
+    FirstName          = first_name;
+    LastName           = last_name;
+    CollegeName        = college_name;
+    DegreeCourse       = degree_course;
+    Cgpa               = cgpa;
+    ExperienceYears    = experience_years;
+    ResumeContent      = resume_content;
+    ResumeMimeType     = resume_mimetype;
+    ResumeFileName     = resume_filename;
+    MarkSheetContent   = marksheet_content;
+    MarkSheetMimeType  = marksheet_mimetype;
+    MarkSheetFileName  = marksheet_filename;
+    PhotoContent       = photo_content;
+    PhotoMimeType      = photo_mimetype;
+    PhotoFileName      = photo_filename;
+    SignatureContent   = signature_content;
+    SigMimeType        = sig_mimetype;
+    SigFileName        = sig_filename;
+    LocalLastChangedBy = local_last_changed_by;
+    LocalLastChangedAt = local_last_changed_at;
+  }
+}

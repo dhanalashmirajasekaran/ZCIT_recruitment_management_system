@@ -1,0 +1,38 @@
+@Metadata.layer: #CORE
+@UI: {
+  headerInfo: { typeName: 'Job Posting',
+                typeNamePlural: 'Job Postings',
+                title: { type: #STANDARD, value: 'JobTitle' } }
+}
+annotate entity ZC_CIT_JOB_HDR with
+{
+  @UI.facet: [
+    { id: 'JobDetails', purpose: #STANDARD, type: #IDENTIFICATION_REFERENCE, label: 'Job Details', position: 10 },
+    { id: 'Candidates', purpose: #STANDARD, type: #LINEITEM_REFERENCE, label: 'Applicants', position: 20, targetElement: '_Candidate' }
+  ]
+
+  @UI: { lineItem: [ { position: 10, label: 'Job ID' },
+                     { type: #FOR_ACTION, dataAction: 'openJob',  label: 'Open Job'  },
+                     { type: #FOR_ACTION, dataAction: 'closeJob', label: 'Close Job' } ],
+         identification: [ { position: 10, label: 'Job ID' },
+                           { type: #FOR_ACTION, dataAction: 'openJob',  label: 'Open Job'  },
+                           { type: #FOR_ACTION, dataAction: 'closeJob', label: 'Close Job' } ] }
+  JobId;
+
+  @UI: { lineItem:       [ { position: 20, label: 'Job Title' } ],
+         identification: [ { position: 20, label: 'Job Title' } ],
+         selectionField: [ { position: 10 } ] }
+  JobTitle;
+
+  @UI: { lineItem:       [ { position: 30, label: 'Department' } ],
+         identification: [ { position: 30, label: 'Department' } ] }
+  Department;
+
+  @UI: { lineItem:       [ { position: 40, label: 'Location' } ],
+         identification: [ { position: 40, label: 'Location' } ] }
+  Location;
+
+  @UI: { lineItem:       [ { position: 50, label: 'Status' } ],
+         identification: [ { position: 50, label: 'Status' } ] }
+  JobStatus;
+}
